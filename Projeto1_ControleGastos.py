@@ -10,7 +10,7 @@ while menu:
 0 - Sair
 """)
 #O que faz cada menu
-    opcao = int(input("Selecione uma das opções:"))
+    opcao = int(input("Selecione uma das opções: "))
 
     if opcao == 1:
         print("=== Controle de Gastos ===\n=== Adicionar gasto ===")
@@ -20,7 +20,8 @@ while menu:
 
         registros.append({"descricao": descr, "valor": valor, "categoria": categ})
 
-
+# Opção 2 mostra a lista de todos os gastos inseridos (ideia futura: mostrar os gasto separados por categorias, e mostrar
+#o total por categorias)
     elif opcao == 2:
         print(f"=== Controle de Gastos ===\n===Lista de Gastos ===")
         print(f"{'Descrição':<15} {'Valor':^15} {'Categoria':<15}")
@@ -28,20 +29,17 @@ while menu:
         for r in registros:
             print(f"{r['descricao']:<15}: R$ {r['valor']:^12} - {r['categoria']:<15}")
 
-        sair = input("\nPara voltar ao menu principal digite S: ")
-        if sair == 'S':
+        sair = input("\nPara voltar ao menu principal digite 'sair': ")
+        if sair == 'sair':
             continue
 
-
+#Mostra o total gasto (ideia futura: remover esse menu e unificar com o menu 1)
     elif opcao == 3:
-        print("""=== Controle de Gastos ===
-=== Total Gasto ===
-Valor:
-""")
+        total = sum(r['valor'] for r in registros)
+        print(f"=== Controle de Gastos ===\n===Total Gasto ===\n Valor: R$ {total:.2f}")
         sair = input("Para voltar ao menu principal digite S: ")
         if sair == 'S':
             continue
-
 
     elif opcao == 0:
         menu = False
